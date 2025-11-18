@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Indisponibilidade da Frota</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0d7ff2",
+            primarySoft: "#e1efff",
+            bgSoft: "#f5f7fa"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgSoft">
+  <header class="bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Sistema</p>
+        <h1 class="text-lg md:text-xl font-semibold text-slate-900">Indisponibilidade da frota</h1>
+      </div>
+      <button id="btn-open-config"
+        class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">
+        <span class="material-symbols-outlined text-sm">tune</span>
+        Configurar frota
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-4 pb-24 space-y-4 text-xs">
+    <!-- Página Entrada -->
+    <section id="page-entrada" class="space-y-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Entrada</p>
+        <h2 class="text-sm md:text-base font-semibold text-slate-900">Registrar nova indisponibilidade</h2>
+      </div>
+      <form id="form-registrar" class="bg-white rounded-2xl shadow-sm p-4 md:p-6 space-y-6 text-xs">
+        <section class="space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900">Identificação da viatura</h3>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Viatura / Modelo *</label>
+              <input id="input-modelo" class="w-full rounded-lg border-slate-200" required />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Prefixo *</label>
+              <input id="input-prefixo" class="w-full rounded-lg border-slate-200" required />
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Placa *</label>
+              <input id="input-placa" class="w-full rounded-lg border-slate-200 uppercase" required />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Tipo de viatura *</label>
+              <select id="input-tipo-viatura" class="w-full rounded-lg border-slate-200" required>
+                <option value="">Selecione</option>
+                <option value="pessoal">Pessoal</option>
+                <option value="carga">Carga</option>
+                <option value="especial">Especial</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900">Detalhes da indisponibilidade</h3>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Data da ocorrência *</label>
+              <input type="date" id="input-data-ocorrencia" class="w-full rounded-lg border-slate-200" required />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Categoria / Motivo principal *</label>
+              <select id="input-categoria" class="w-full rounded-lg border-slate-200" required>
+                <option value="">Selecione</option>
+                <option value="Pane elétrica">Pane elétrica</option>
+                <option value="Problema de motor">Problema de motor</option>
+                <option value="Manutenção preventiva">Manutenção preventiva</option>
+                <option value="Pneu furado">Pneu furado</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Descrição do problema *</label>
+            <textarea id="input-motivo" rows="3"
+              class="w-full rounded-lg border-slate-200"
+              placeholder="Descreva o problema com o máximo de detalhes..." required></textarea>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="text-sm font-semibold text-slate-900">Controle SILOMS</h3>
+          <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
+            <div>
+              <p class="text-xs font-medium text-slate-800">Indisponibilidade lançada no SILOMS?</p>
+              <p class="text-[11px] text-slate-500">Marque quando o registro for lançado no sistema oficial.</p>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="input-siloms-ind" class="sr-only peer" />
+              <span class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-primary transition"></span>
+              <span class="-ml-7 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-4 transform transition"></span>
+            </label>
+          </div>
+        </section>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-limpar-form" class="px-4 py-2 rounded-full bg-slate-100 text-slate-600">Limpar</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-primary text-white">Salvar ocorrência</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Página Lista -->
+    <section id="page-lista" class="hidden space-y-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Indisponibilidades</p>
+        <h2 class="text-sm md:text-base font-semibold text-slate-900">Controle de indisponibilidades</h2>
+      </div>
+
+      <section class="bg-white rounded-2xl shadow-sm p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-slate-400">search</span>
+          <input id="busca-texto" class="w-full border-0 focus:ring-0 text-sm"
+            placeholder="Buscar por placa, prefixo, modelo ou motivo" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="filtro-data" class="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5">
+            <option value="todas">Todas as datas</option>
+            <option value="7">Últimos 7 dias</option>
+            <option value="30">Últimos 30 dias</option>
+            <option value="365">Últimos 12 meses</option>
+          </select>
+          <select id="filtro-tipo" class="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5">
+            <option value="todos">Todos os tipos</option>
+            <option value="pessoal">Pessoal</option>
+            <option value="carga">Carga</option>
+            <option value="especial">Especial</option>
+          </select>
+          <select id="filtro-siloms" class="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5">
+            <option value="todos">Status SILOMS</option>
+            <option value="pendente">Pendentes</option>
+            <option value="enviado">Enviados</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="lista-ocorrencias" class="space-y-3 pb-10 text-xs"></section>
+    </section>
+
+    <!-- Página Dashboard -->
+    <section id="page-dashboard" class="hidden space-y-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Painel</p>
+        <h2 class="text-sm md:text-base font-semibold text-slate-900">Análise da frota</h2>
+      </div>
+
+      <section class="bg-white rounded-2xl shadow-sm p-4 flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex gap-2 text-xs">
+          <button data-period="30"
+            class="btn-period px-3 py-1.5 rounded-full bg-primary text-white font-medium shadow-sm">Últimos 30 dias</button>
+          <button data-period="mes"
+            class="btn-period px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Este mês</button>
+          <button data-period="180"
+            class="btn-period px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Últimos 6 meses</button>
+        </div>
+        <p class="text-[11px] text-slate-400">Resumo geral da frota</p>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-white rounded-2xl shadow-sm p-4">
+          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-400">Indisponível</p>
+          <p id="card-perc-indisp" class="text-3xl font-semibold text-red-500 mt-1">0%</p>
+          <p id="card-qtd-indisp" class="text-[11px] text-slate-500 mt-1">0 veículos</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm p-4">
+          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-400">Em manutenção</p>
+          <p id="card-em-manutencao" class="text-3xl font-semibold text-amber-500 mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">registros abertos</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm p-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-400">Total da frota</p>
+            <button id="btn-edit-total" class="inline-flex items-center gap-1 text-[11px] text-primary">
+              <span class="material-symbols-outlined text-[14px]">edit</span>Editar
+            </button>
+          </div>
+          <p id="card-total-frota" class="text-3xl font-semibold text-slate-900 mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">veículos cadastrados</p>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-sm p-4 space-y-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-900">Distribuição da frota</h3>
+          <p class="text-[11px] text-slate-400">Pessoal / Carga / Especial</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primarySoft flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-lg">groups</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-[11px] text-slate-500">Pessoal</p>
+              <div class="flex items-baseline justify-between">
+                <p id="dist-pessoal-qtd" class="text-base font-semibold">0</p>
+                <p id="dist-pessoal-perc" class="text-[11px] text-slate-500">0%</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-500 text-lg">local_shipping</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-[11px] text-slate-500">Carga</p>
+              <div class="flex items-baseline justify-between">
+                <p id="dist-carga-qtd" class="text-base font-semibold">0</p>
+                <p id="dist-carga-perc" class="text-[11px] text-slate-500">0%</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-emerald-500 text-lg">emergency</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-[11px] text-slate-500">Especial</p>
+              <div class="flex items-baseline justify-between">
+                <p id="dist-especial-qtd" class="text-base font-semibold">0</p>
+                <p id="dist-especial-perc" class="text-[11px] text-slate-500">0%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-sm p-4 space-y-4 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-900">Histórico mensal de indisponibilidade</h3>
+          <p class="text-[11px] text-slate-400">Quantidade de registros por mês</p>
+        </div>
+        <div id="hist-mensal" class="grid grid-cols-2 md:grid-cols-6 gap-3"></div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-sm p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-900">Principais motivos de pane</h3>
+          <p class="text-[11px] text-slate-400">Baseado nos registros</p>
+        </div>
+        <div id="lista-motivos" class="space-y-2"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modal Configuração da frota -->
+  <div id="modal-config" class="fixed inset-0 bg-black/30 hidden items-center justify-center z-30">
+    <div class="bg-white rounded-2xl shadow-lg w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-slate-900">Configuração da frota</h2>
+        <button id="btn-close-config" class="material-symbols-outlined text-slate-400 text-lg">close</button>
+      </div>
+      <form id="form-config" class="space-y-3">
+        <div>
+          <label class="block text-[11px] text-slate-500 mb-1">Total da frota</label>
+          <input type="number" id="cfg-total-frota" class="w-full rounded-lg border-slate-200" min="0" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Pessoal</label>
+            <input type="number" id="cfg-total-pessoal" class="w-full rounded-lg border-slate-200" min="0" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Carga</label>
+            <input type="number" id="cfg-total-carga" class="w-full rounded-lg border-slate-200" min="0" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">Especial</label>
+            <input type="number" id="cfg-total-especial" class="w-full rounded-lg border-slate-200" min="0" />
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400">A soma Pessoal + Carga + Especial deve se aproximar do total.</p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-config"
+            class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">Cancelar</button>
+          <button type="submit" class="px-3 py-1.5 rounded-full bg-primary text-white">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalhes -->
+  <div id="modal-detalhes" class="fixed inset-0 bg-black/30 hidden items-center justify-center z-40">
+    <div class="bg-white rounded-2xl shadow-lg w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Detalhes da ocorrência</p>
+          <h2 id="titulo-ocorrencia" class="text-lg font-semibold text-slate-900">VTR</h2>
+        </div>
+        <button id="btn-close-detalhes" class="material-symbols-outlined text-slate-400 text-lg">close</button>
+      </div>
+
+      <section id="bloco-dados" class="space-y-2">
+      </section>
+
+      <section class="bg-slate-50 rounded-2xl p-3 space-y-2">
+        <h3 class="text-xs font-semibold text-slate-900">Status SILOMS</h3>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2">
+            <div>
+              <p class="text-xs font-medium text-slate-800">Indisponibilidade lançada?</p>
+              <p id="txt-siloms-ind" class="text-[11px] text-slate-500">-</p>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="det-siloms-ind" class="sr-only peer" />
+              <span class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-primary transition"></span>
+              <span class="-ml-7 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-4 transform transition"></span>
+            </label>
+          </div>
+          <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2">
+            <div>
+              <p class="text-xs font-medium text-slate-800">Disponibilidade lançada?</p>
+              <p id="txt-siloms-disp" class="text-[11px] text-slate-500">-</p>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="det-siloms-disp" class="sr-only peer" />
+              <span class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-emerald-500 transition"></span>
+              <span class="-ml-7 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-4 transform transition"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-2">
+        <h3 class="text-xs font-semibold text-slate-900">Descrição da solução</h3>
+        <textarea id="det-solucao" rows="4" class="w-full rounded-lg border-slate-200"
+          placeholder="Descreva a solução aplicada ao problema..."></textarea>
+      </section>
+
+      <div class="flex justify-between items-center pt-2">
+        <button id="btn-excluir"
+          class="px-4 py-2 rounded-full bg-red-50 text-red-600 flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">delete</span>Excluir ocorrência
+        </button>
+        <button id="btn-salvar"
+          class="px-4 py-2 rounded-full bg-primary text-white flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">save</span>Salvar alterações
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-bottom fixed bottom-0 inset-x-0 border-t bg-white/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-around text-slate-500">
+      <button class="nav-btn flex flex-col items-center gap-1 active" data-page="entrada">
+        <span class="material-symbols-outlined icon">edit_note</span><span>Entrada</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center gap-1" data-page="lista">
+        <span class="material-symbols-outlined icon">view_list</span><span>Lista</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center gap-1" data-page="dashboard">
+        <span class="material-symbols-outlined icon">analytics</span><span>Análise</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
